@@ -91,15 +91,21 @@ Security issues: do not open a public issue, see [SECURITY.md](SECURITY.md).
 
 ## Releases
 
-Versions follow [SemVer](https://semver.org/) and are tagged `vX.Y.Z`. Apply the release checklist
-in SPEC §8 before every release, then:
+Versions follow [SemVer](https://semver.org/) and are tagged `vX.Y.Z`.
+[release-please](https://github.com/googleapis/release-please) prepares them from the
+Conventional Commit titles on `main`; the CHANGELOG stays written by hand under
+`[Unreleased]`.
 
-1. In a PR: set `__version__` in `src/tame/__init__.py`, rename `[Unreleased]` in the
-   CHANGELOG to `[X.Y.Z] - YYYY-MM-DD` (its text becomes the release notes), merge.
-2. Tag `main`: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. The Release workflow builds and smoke-tests the package, then waits: approve the
-   `pypi` deployment in the Actions tab. It publishes to PyPI (`tame-tasks`) and creates
-   the GitHub release.
+1. Each push to `main` with a `feat:` or `fix:` commit opens or updates the release PR
+   `chore: release X.Y.Z`: `__version__` bumped in `src/tame/__init__.py`, CHANGELOG
+   `[Unreleased]` renamed to `[X.Y.Z] - YYYY-MM-DD` (its text becomes the release notes).
+   Before 1.0, `feat:` and breaking changes bump the minor version, `fix:` the patch;
+   to choose another version, add a `Release-As: X.Y.Z` line to a commit body.
+2. Apply the release checklist in SPEC §8 (docs that mention the version, such as README
+   status, go in a normal PR first), then merge the release PR.
+3. The Release workflow tags `vX.Y.Z`, builds and smoke-tests the package, then waits:
+   approve the `pypi` deployment in the Actions tab. It publishes to PyPI (`tame-tasks`)
+   and publishes the GitHub release (a draft until then).
 
 To rehearse without publishing: Actions → Release → *Run workflow* runs the build and
 check job only (no tag, no PyPI, no GitHub release). Dependabot keeps the GitHub Actions

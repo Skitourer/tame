@@ -20,7 +20,7 @@ CLI task manager, Windows 11 first, TW-inspired, simpler. Independent project: n
 |---|---|
 | Lang | Python 3.12 baseline (`requires-python >=3.12`, ruff `target-version py312`); no deprecated APIs; full type hints |
 | Pkg/env | `uv`; `pyproject.toml` (PEP 621), backend `hatchling`, `src/` layout, `uv.lock` committed |
-| Install | `uv tool install tame-tasks` (PyPI; also `git+https://github.com/skitourer/tame`; published by `release.yml` on a `vX.Y.Z` tag via trusted publishing, after approval in the `pypi` environment); one-line installers `install.ps1`/`install.sh` on the docs site install uv if missing, then TAME; `[project.scripts] tame = "tame.__main__:main"`, `tk = "tame.__main__:main"` |
+| Install | `uv tool install tame-tasks` (PyPI; also `git+https://github.com/skitourer/tame`; published by `release.yml` when the release-please PR is merged, via trusted publishing, after approval in the `pypi` environment); one-line installers `install.ps1`/`install.sh` on the docs site install uv if missing, then TAME; `[project.scripts] tame = "tame.__main__:main"`, `tk = "tame.__main__:main"` |
 | Deps | runtime: `rich`, `python-dateutil` only; stdlib `sqlite3`, `tomllib`; no argparse (custom parser) |
 | Lint/format | `ruff check` + `ruff format`, line 100 |
 | Types | `mypy --strict` on `src/` |
@@ -343,9 +343,9 @@ src/tame/
   i18n.py  config.py  errors.py
   locales/en.toml  fr.toml
 tests/             # mirrors src; tmp TAME_HOME fixture
-scripts/           # tk.ps1/tk.sh sandbox, smoke.py, release_notes.py, spoilers.py
+scripts/           # tk.ps1/tk.sh sandbox, smoke.py, release_notes.py, changelog_release.py, spoilers.py
 docs/              # SPEC, grammar, commands + site pages (mkdocs.yml); install.ps1/.sh; assets/ (logo: light, dark, site header, favicon SVG; social-preview.png)
-.github/workflows/ # ci.yml, docs.yml (Pages), release.yml (PyPI + GitHub release)
+.github/workflows/ # ci.yml, docs.yml (Pages), release.yml (release-please PR, PyPI, GitHub release)
 ```
 
 **Code docs**: Google-style docstrings on public modules/classes/funcs; parser rules commented with rule numbers from §4.
@@ -360,7 +360,7 @@ docs/              # SPEC, grammar, commands + site pages (mkdocs.yml); install.
 - [ ] `en.toml` complete; i18n key test green
 - [ ] CI and Docs workflows green (ruff, mypy, pytest, both OS; site built and deployed)
 - [ ] Install from GitHub checked (`uv tool install git+…`) on a clean tool dir
-- [ ] Version bumped (SemVer) and CHANGELOG `## [X.Y.Z]` section; tag `vX.Y.Z` pushed → `release.yml` publishes to PyPI (approve it) and creates the GitHub release
+- [ ] Release PR from release-please checked (version, CHANGELOG `## [X.Y.Z]` section) and merged → `release.yml` tags `vX.Y.Z`, publishes to PyPI (approve it) and the GitHub release
 
 **Roadmap V1** (1 PR each):
 
